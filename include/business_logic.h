@@ -69,6 +69,18 @@ void free_record(record_t* record);
  */
 void cleanup_business_logic(void);
 
+/**
+ * Получение интерфейса бизнес-логики
+ * @return Указатель на интерфейс бизнес-логики
+ */
+const struct business_logic_interface_t* get_business_logic_interface(void);
+
+/**
+ * Установка интерфейса отображения
+ * @param display_intf Интерфейс отображения
+ */
+void set_display_interface(const struct display_interface_t* display_intf);
+
 #ifdef __cplusplus
 }
 #endif

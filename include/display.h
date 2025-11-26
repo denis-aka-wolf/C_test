@@ -22,6 +22,12 @@ void display_text(const char* text);
  */
 void cleanup_display(void);
 
+/**
+ * Получение интерфейса отображения
+ * @return Указатель на интерфейс отображения
+ */
+const struct display_interface_t* get_display_interface(void);
+
 #ifdef __cplusplus
 }
 #endif

@@ -2,8 +2,9 @@
 #include <stdlib.h>
 #include <string.h>
 
-// Включаем заголовочный файл модуля
+// Включаем заголовочные файлы модулей
 #include "display.h"
+#include "display_interface.h"
 
 // Определяем strdup для совместимости, если не поддерживается
 #ifndef HAVE_STRDUP
@@ -25,6 +26,13 @@ typedef struct {
 
 // Глобальное состояние отображения
 static display_state_t display_state = {0, NULL};
+
+// Интерфейс отображения
+static display_interface_t g_display_interface = {
+    .init = init_display,
+    .display_text = display_text,
+    .cleanup = cleanup_display
+};
 
 int init_display(void) {
     // Инициализация состояния
@@ -73,4 +81,12 @@ void cleanup_display(void) {
         display_state.initialized = 0;
         printf("Отображение очищено\n");
     }
+}
+
+/**
+ * Получение интерфейса отображения
+ * @return Указатель на интерфейс отображения
+ */
+const display_interface_t* get_display_interface(void) {
+    return &g_display_interface;
 }

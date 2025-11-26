@@ -3,6 +3,15 @@
 #include <string.h>
 
 #include "business_logic.h"
+#include "display_interface.h"
+
+// Глобальный интерфейс отображения
+static const display_interface_t* g_display_interface = NULL;
+
+// Установка интерфейса отображения
+void set_display_interface(const display_interface_t* display_intf) {
+    g_display_interface = display_intf;
+}
 
 /**
  * Вспомогательная функция для копирования строки
@@ -110,7 +119,15 @@ record_t* create_record(const char* name, const char* data) {
     business_state.records[business_state.count] = new_record;
     business_state.count++;
     
-    printf("Created new record with ID: %d\n", new_record->id);
+    // Выводим сообщение через интерфейс отображения, если он установлен
+    if (g_display_interface != NULL && g_display_interface->display_text != NULL) {
+        char message[256];
+        snprintf(message, sizeof(message), "Создана запись с ID: %d", new_record->id);
+        g_display_interface->display_text(message);
+    } else {
+        printf("Created new record with ID: %d\n", new_record->id);
+    }
+    
     return new_record;
 }
 
@@ -165,7 +182,15 @@ int update_record(int id, const char* name, const char* data) {
         return -1;
     }
     
-    printf("Updated record with ID: %d\n", id);
+    // Выводим сообщение через интерфейс отображения, если он установлен
+    if (g_display_interface != NULL && g_display_interface->display_text != NULL) {
+        char message[256];
+        snprintf(message, sizeof(message), "Обновлена запись с ID: %d", id);
+        g_display_interface->display_text(message);
+    } else {
+        printf("Updated record with ID: %d\n", id);
+    }
+    
     return 0;
 }
 
@@ -210,7 +235,15 @@ int delete_record(int id) {
     
     business_state.count--;
     
-    printf("Deleted record with ID: %d\n", id);
+    // Выводим сообщение через интерфейс отображения, если он установлен
+    if (g_display_interface != NULL && g_display_interface->display_text != NULL) {
+        char message[256];
+        snprintf(message, sizeof(message), "Удалена запись с ID: %d", id);
+        g_display_interface->display_text(message);
+    } else {
+        printf("Deleted record with ID: %d\n", id);
+    }
+    
     return 0;
 }
 
@@ -268,4 +301,22 @@ void cleanup_business_logic(void) {
         
         printf("Business logic cleaned up\n");
     }
+}
+
+/**
+ * Получение интерфейса бизнес-логики
+ * @return Указатель на интерфейс бизнес-логики
+ */
+const business_logic_interface_t* get_business_logic_interface(void) {
+    static business_logic_interface_t interface = {
+        .init = init_business_logic,
+        .create_record = create_record,
+        .get_record = get_record,
+        .update_record = update_record,
+        .delete_record = delete_record,
+        .get_all_records = get_all_records,
+        .free_record = free_record,
+        .cleanup = cleanup_business_logic
+    };
+    return &interface;
 }
