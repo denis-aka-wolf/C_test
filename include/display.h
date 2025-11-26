@@ -1,6 +1,8 @@
 #ifndef DISPLAY_H
 #define DISPLAY_H
 
+#include "display_interface.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -26,7 +28,7 @@ void cleanup_display(void);
  * Получение интерфейса отображения
  * @return Указатель на интерфейс отображения
  */
-const struct display_interface_t* get_display_interface(void);
+const display_interface_t* get_display_interface(void);
 
 #ifdef __cplusplus
 }

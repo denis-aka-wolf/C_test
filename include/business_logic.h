@@ -1,6 +1,9 @@
 #ifndef BUSINESS_LOGIC_H
 #define BUSINESS_LOGIC_H
 
+#include "display_interface.h"
+#include "business_logic_interface.h"
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -73,13 +76,13 @@ void cleanup_business_logic(void);
  * Получение интерфейса бизнес-логики
  * @return Указатель на интерфейс бизнес-логики
  */
-const struct business_logic_interface_t* get_business_logic_interface(void);
+const business_logic_interface_t* get_business_logic_interface(void);
 
 /**
  * Установка интерфейса отображения
  * @param display_intf Интерфейс отображения
  */
-void set_display_interface(const struct display_interface_t* display_intf);
+void set_display_interface(const display_interface_t* display_intf);
 
 #ifdef __cplusplus
 }

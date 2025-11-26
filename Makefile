@@ -15,7 +15,7 @@ BUILD_DIR = build
 TARGET = clean_arch_app
 
 # Все исходные файлы
-SOURCES = $(wildcard $(SRC_DIR)/*.c)
+SOURCES = $(wildcard $(SRC_DIR)/**/*.c)
 # Объектные файлы
 OBJECTS = $(SOURCES:$(SRC_DIR)/%.c=$(BUILD_DIR)/%.o)
 
@@ -30,7 +30,7 @@ $(BUILD_DIR):
 
 # Сборка исполняемого файла
 $(TARGET): $(OBJECTS)
-	$(CC) $(CFLAGS) -o $@ $^
+	$(CC) $(CFLAGS) -I$(INC_DIR) -o $@ $^
 
 # Компиляция объектных файлов
 $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
