@@ -1,0 +1,29 @@
+#ifndef DISPLAY_H
+#define DISPLAY_H
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/**
+ * Инициализация отображения
+ * @return 0 в случае успеха, ненулевое значение в случае ошибки
+ */
+int init_display(void);
+
+/**
+ * Отображение текста на экране
+ * @param text Текст для отображения
+ */
+void display_text(const char* text);
+
+/**
+ * Завершение работы с отображением
+ */
+void cleanup_display(void);
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // DISPLAY_H

@@ -1,0 +1,29 @@
+# Бинарные файлы
+*.exe
+*.out
+clean_arch_app
+*.o
+
+# Директории
+build/
+*.dSYM/
+
+# Редакторы
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Системные файлы
+.DS_Store
+Thumbs.db
+
+# Временные файлы
+*.tmp
+*.temp
+
+# Системные файлы Linux
+*~
+.desktop
+</content>
